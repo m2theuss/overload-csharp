@@ -4,10 +4,16 @@ using overload.Data;
 using overload.Exceptions;
 using System.Text.Json.Serialization;
 using overload.Extensions.Configurations;
+using Microsoft.Extensions.Diagnostics.HealthChecks;
+using overload.HealthChecks;
 
 DotNetEnv.Env.Load();
 var builder = WebApplication.CreateBuilder(args);
 builder.AddJwtAuthentication();
+
+builder.Services.AddHealthChecks()
+    .AddCheck("self-api", ()=> HealthCheckResult.Healthy("API is ok"))
+    .AddCheck<DatabaseHelthCheck>("main-database");
 
 builder.Services.AddControllers()
     .ConfigureApiBehaviorOptions(options =>
@@ -36,8 +42,9 @@ using (var scope = app.Services.CreateScope())
     dbContext.Database.Migrate();
 }
 app.UseAuthentication();
-
 app.UseAuthorization();
+// app.UseHealthChecks("/health"); just for example, this way is a few unsafe since its the old version
+app.MapHealthChecks("/health"); // intentionally without ".RequiredAuth..."
 app.UseExceptionHandler();
 app.MapControllers();
 app.Run();
