@@ -7,11 +7,11 @@ services:
     container_name: overload-api
     ports:
       - "5000:8080"
-    env_file:
-      - .env
     environment:
       ASPNETCORE_ENVIRONMENT: Production
       ASPNETCORE_HTTP_PORTS: 8080
+      ConnectionStrings__PostgresConnection: "Host=db;Port=5432;Database=${POSTGRES_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}"
+      AuthConfiguration__Key: "${AuthConfiguration__Key}"
     depends_on:
       db:
         condition: service_healthy
