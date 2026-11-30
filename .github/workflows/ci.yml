@@ -7,15 +7,23 @@ jobs:
     steps:
       - name: Check out repo code
         uses: actions/checkout@v7
+      
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '10.0.x'
+      
       - name: downloading all dependencies for the project
         run: dotnet restore
+      
       - name: testing from local code
         run: dotnet test
+
+      - name: create a 'fake' .env file based on secrets injected in the github
+        run: printf '%s\n' "${{ secrets.ENV_FILE }}" > .env
+        
       - name: setting up the docker constainers for api and database
         run: docker compose up -d
+      
       - name: testing health route from the container
         run: curl --fail --retry 10 --retry-delay 1 --retry-connrefused http://localhost:8080/health | grep "Healthy"
       
