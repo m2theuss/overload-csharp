@@ -19,11 +19,13 @@ jobs:
         run: dotnet test
 
       - name: create a 'fake' .env file based on secrets injected in the github
-        run: printf '%s\n' "${{ secrets.ENV_FILE }}" > .env
-        
+        env:
+          ENV_FILE: ${{ secrets.ENV_FILE }}
+        run: printf '%s\n' "$ENV_FILE" | tr -d '\r' > .env
+
       - name: setting up the docker constainers for api and database
         run: docker compose up -d
       
       - name: testing health route from the container
-        run: curl --fail --retry 10 --retry-delay 1 --retry-connrefused http://localhost:8080/health | grep "Healthy"
+        run: curl --fail --retry 10 --retry-delay 1 --retry-connrefused http://localhost:5000/health | grep "Healthy"
       
