@@ -1,6 +1,24 @@
+# .NET (Build e Testes)
 **/[Bb]in/
 **/[Oo]bj/
 **/[Pp]ublish/
-.vs/
+**/[Tt]est[Rr]esult*/
+*.user
+*.suo
+
+# Frontend (SvelteKit / Vite / Node)
+node_modules/
+.svelte-kit/
+build/
+dist/
+.vite/
+*.tsbuildinfo
+npm-debug.log*
+
+# Ambiente e IDEs
 .env
+.vs/
+.vscode/
+.idea/
+.DS_Store
 

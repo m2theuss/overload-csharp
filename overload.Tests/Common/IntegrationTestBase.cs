@@ -43,6 +43,22 @@ public abstract class IntegrationTestBase : IAsyncLifetime
         await Handler.Context.SaveChangesAsync();
         return user;
     }
+    protected async Task<User> SeedUserAsync(int id, string username, string email)
+    {
+        var user = new User 
+        { 
+            Id = id,
+            FirstName = "Test",
+            LastName = "User",
+            Username = username,
+            Email = email,
+            Password = "11111111",
+            BirthDate = new DateOnly(2000, 1, 1)
+        };
+        Handler.Context!.users.Add(user);
+        await Handler.Context.SaveChangesAsync();
+        return user;
+    }
     protected static User BuildUser(int id)
     {
         return new User

@@ -79,7 +79,7 @@ public class ExerciseServiceTest : IntegrationTestBase
         var userService = new Mock<IUserService>();
         var exService = new ExerciseService(Handler.Context!, userService.Object);
 
-        var user = await SeedUserAsync(userId);
+        var user = await SeedUserAsync(userId, "username", "email@test.com");
         var ex = await SeedExerciseAsync(exeId, user.Id);
         var exerciseDto = new ExerciseDto{
             Name = ex.Name, Muscle = ex.Muscle, Type = ex.Type, IsPublic = ex.IsPublic
@@ -95,7 +95,7 @@ public class ExerciseServiceTest : IntegrationTestBase
         const int EXERC_ID = 1;
         Mock<IUserService> userServiceMock = new ();
         ExerciseService exercise = new (Handler.Context!, userServiceMock.Object);
-        var author = await SeedUserAsync(USER_ID); // off course a exercise can never exists before a user, so this method must run BEFORE the bellow
+        var author = await SeedUserAsync(USER_ID, "username", "test@test.com"); // off course a exercise can never exists before a user, so this method must run BEFORE the bellow
         var exerciseItem = await SeedExerciseAsync(USER_ID, EXERC_ID);
 
         ExercisePatchDto updatedExercise = new()
@@ -117,8 +117,8 @@ public class ExerciseServiceTest : IntegrationTestBase
         const int USER_IMPOSTOR = 30;
         var userServiceMock = new Mock<IUserService>();
         ExerciseService exerciseService = new (Handler.Context!, userServiceMock.Object);
-        await SeedUserAsync(USER_ID_ORIGINAL); // off course a exercise can never exists before a user, so this method must run BEFORE the bellow
-        await SeedUserAsync(USER_IMPOSTOR); 
+        await SeedUserAsync(USER_ID_ORIGINAL, "originalUsername", "original@test.com"); // off course a exercise can never exists before a user, so this method must run BEFORE the bellow
+        await SeedUserAsync(USER_IMPOSTOR, "impostorUsername", "impostor@test.com"); 
         
         await SeedExerciseAsync(EXERC_ID, USER_ID_ORIGINAL); // this exercise belong to the author with the id number of 20
 
@@ -153,8 +153,8 @@ public class ExerciseServiceTest : IntegrationTestBase
         var userService = new Mock<IUserService>();
         var exerciseService = new ExerciseService(Handler.Context!, userService.Object);
 
-        await SeedUserAsync(firstUserId); // create the first user
-        await SeedUserAsync(secondUserId); // create the second user
+        await SeedUserAsync(firstUserId, "firstUser", "firstuserer@test.com"); // create the first user
+        await SeedUserAsync(secondUserId, "secondUser", "secondUser@test.com"); // create the second user
         await SeedExerciseAsync(firstExId, firstUserId); // create the first exerc. for first user
         await SeedExerciseAsync(secondExId, secondUserId); // create the second exerc. for second user
 
@@ -179,7 +179,7 @@ public class ExerciseServiceTest : IntegrationTestBase
         var userId = 20;
         var exerId = 20;
 
-        await SeedUserAsync(userId);
+        await SeedUserAsync(userId, "username", "email@test.com");
         await SeedExerciseAsync(exerId, userId);
         var result = await _sut!.DeleteByIdAsync(userId, exerId);
 
@@ -193,13 +193,13 @@ public class ExerciseServiceTest : IntegrationTestBase
         var firstUserId = 20;
         var exerId = 20;
         
-        var FAKE = 10;
+        var fakeId = 10;
 
-        await SeedUserAsync(firstUserId);
-        await SeedUserAsync(FAKE);
+        await SeedUserAsync(firstUserId, "firstUsername", "second@test.com");
+        await SeedUserAsync(fakeId, "fakeUsername", "fake@test.com");
 
         await SeedExerciseAsync(exerId, firstUserId);
-        var result = await _sut!.DeleteByIdAsync(FAKE, exerId);
+        var result = await _sut!.DeleteByIdAsync(fakeId, exerId);
 
         Assert.False(result.IsOk);
         Assert.Equal(ErrorCode.NotFound, result.Code);
