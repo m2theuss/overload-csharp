@@ -14,9 +14,9 @@ using Microsoft.AspNetCore.Authorization;
 public class UserController(IUserService _userService) : ControllerBase
 {
     [HttpGet]
-    public String Hello()
+    public IActionResult Hello()
     {
-        return "Overload - Workout Tracker v1.0";
+        return Ok(new {message = "Overload - Workout Tracker v1.0"});
     }
     [HttpPost]
     public async Task<ActionResult<string>> AddUser([FromBody]User user)

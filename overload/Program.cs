@@ -22,10 +22,21 @@ builder.Services.AddControllers()
         options.SuppressModelStateInvalidFilter = false;
     })
     .AddJsonOptions(options =>
+        {
+            options.JsonSerializerOptions.Converters.Add(new SafeDateOnlyConverter());
+            options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
+        }
+    );
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowAll", policy =>
     {
-        options.JsonSerializerOptions.Converters.Add(new SafeDateOnlyConverter());
-        options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
+        policy.AllowAnyOrigin()
+              .AllowAnyMethod()
+              .AllowAnyHeader();
     });
+});
 
 var connectionString = builder.Configuration.GetConnectionString("PostgresConnection");
 builder.Services.AddDbContext<MyContext>(options =>
@@ -41,6 +52,7 @@ using (var scope = app.Services.CreateScope())
     var dbContext = scope.ServiceProvider.GetRequiredService<MyContext>();
     dbContext.Database.Migrate();
 }
+app.UseCors("AllowAll");
 app.UseAuthentication();
 app.UseAuthorization();
 // app.UseHealthChecks("/health"); just for example, this way is a few unsafe since its the old version

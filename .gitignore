@@ -1,4 +1,4 @@
-# .NET (Build e Testes)
+# .net build and tests
 **/[Bb]in/
 **/[Oo]bj/
 **/[Pp]ublish/
@@ -6,19 +6,36 @@
 *.user
 *.suo
 
-# Frontend (SvelteKit / Vite / Node)
-node_modules/
-.svelte-kit/
-build/
-dist/
-.vite/
+# angular and node
+frontend/node_modules/
+frontend/dist/
+frontend/tmp/
+frontend/out-tsc/
+frontend/.angular/
+frontend/.sass-cache/
 *.tsbuildinfo
-npm-debug.log*
 
-# Ambiente e IDEs
+# logs and coverage
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+frontend/coverage/
+**/chrome-profiler-events*.json
+
+# environment and secrets
 .env
+.env.*
+!.env.example
+**/appsettings.Development.json
+
+# ides and os
 .vs/
-.vscode/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
 .idea/
 .DS_Store
+Thumbs.db
 
