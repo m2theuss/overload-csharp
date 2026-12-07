@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { UserAuthForm } from './user-auth-form';
+import { Exercises } from './exercises';
 
-describe('UserAuthForm', () => {
-  let component: UserAuthForm;
-  let fixture: ComponentFixture<UserAuthForm>;
+describe('Exercises', () => {
+  let component: Exercises;
+  let fixture: ComponentFixture<Exercises>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [UserAuthForm],
+      imports: [Exercises],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(UserAuthForm);
+    fixture = TestBed.createComponent(Exercises);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

@@ -1,6 +1,6 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { ConfigHomeService } from './home-service';
-import { AuthService } from '../core/auth-service';
+import { AuthService } from '../core/login-service';
 
 @Component({
   imports: [],
@@ -8,12 +8,12 @@ import { AuthService } from '../core/auth-service';
   styleUrl: './home.scss',
   templateUrl: './home.html',
 })
-export class Home implements OnInit {
+export class Home{
   private response = inject(ConfigHomeService)
   private log = inject(AuthService)
   mensagem = this.response.getDefaultMessage();
-  ngOnInit(): void {
-    console.log("vai tomarnod na xt")
-    console.log(this.log.login());
-  }
+  // ngOnInit(): void {
+  //   console.log("só testando")
+  //   console.log(this.log.login());
+  // }
 }
