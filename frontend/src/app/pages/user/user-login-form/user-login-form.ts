@@ -1,28 +1,38 @@
 import { Component, inject, signal } from '@angular/core';
-import {FormsModule} from '@angular/forms';
+import {FormControl, FormGroup, FormsModule} from '@angular/forms';
+import { ReactiveFormsModule } from '@angular/forms';
 import { AuthService } from '../../../core/login-service';
 import { LoginRequest } from '../../../core/login-service';
 import { Router } from '@angular/router';
 @Component({
-  imports: [FormsModule],
+  imports: [FormsModule,ReactiveFormsModule],
   selector: 'app-user-login-form',
   styleUrl: './user-login-form.scss',
-  templateUrl: './user-login-form.html',
+  templateUrl: './user-login-form.html'
 })
 export class UserLoginForm {
-  http = inject(AuthService);
-  private router = inject(Router);
-  payload:LoginRequest = {username: "", password: "" };
-  message = signal('');
-  shouldShow = signal(false);
-  onSubmit(){ 
-    if(this.payload.password != "" || this.payload.username != ""){
-      this.http.login(
-        this.payload
-      ).subscribe({
-        next: () => this.router.navigate(['/home']),
-        error: (error:Error) => {this.message.set(error.message); this.shouldShow.set(true)}
-      })
+  auth = inject(AuthService);
+  router = inject(Router);
+  loginForm = new FormGroup({
+    identifier: new FormControl(''),
+    password: new FormControl('')
+  });
+  requestDto: LoginRequest = {
+    username: "",
+    password: ""
+  }
+  onSubmit(){
+
+    if(this.loginForm.controls.identifier.value != "" && this.loginForm.controls.password.value != ""){
+      this.requestDto.username = this.loginForm.controls.identifier.value!;
+      this.requestDto.password = this.loginForm.controls.password.value!;
+
+      this.auth.login(this.requestDto).subscribe(
+        {
+          next: () => this.router.navigate(["/home"]),
+          error: () => alert("algo deu errado")
+        }
+      )
     }
   }
 }

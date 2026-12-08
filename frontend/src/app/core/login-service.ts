@@ -6,7 +6,7 @@ import { catchError, map, Observable, tap, throwError } from 'rxjs';
 export type LoginRequest = {
     username:string,
     password:string
-  };
+};
 export type tokenValue = {
     token:string
 }

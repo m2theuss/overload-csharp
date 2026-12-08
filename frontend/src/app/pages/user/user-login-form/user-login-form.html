@@ -1,11 +1,9 @@
-<h1>Login</h1>
-<form (ngSubmit)="onSubmit()">
-    <input name="nome" [(ngModel)]="payload.username" required placeholder="nome">
+<h1>Enter the username or email and the password to login</h1>
+<form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+    <label for="username-email">Username or E-mail: </label>
+    <input id="username-email" type="username-email" formControlName="identifier">
     <br>
-    <input name="password" [(ngModel)]="payload.password" placeholder="senha">
-    <br>
-    <button type="submit" class="btn btn-sucess" >clica</button>
+    <label for="passwordValue">Password: </label>
+    <input type="passwordValue" id="passwordValue" formControlName="password">
+    <button type="submit">Login</button> 
 </form>
-@if(shouldShow()){
-    <p>{{message()}}</p>
-}
