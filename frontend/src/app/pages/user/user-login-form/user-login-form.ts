@@ -17,22 +17,34 @@ export class UserLoginForm {
     identifier: new FormControl(''),
     password: new FormControl('')
   });
-  requestDto: LoginRequest = {
-    username: "",
-    password: ""
-  }
   onSubmit(){
+    let identifier = this.loginForm.controls.identifier.value;
+    let password = this.loginForm.controls.password.value;
 
-    if(this.loginForm.controls.identifier.value != "" && this.loginForm.controls.password.value != ""){
-      this.requestDto.username = this.loginForm.controls.identifier.value!;
-      this.requestDto.password = this.loginForm.controls.password.value!;
-
-      this.auth.login(this.requestDto).subscribe(
+    if(identifier != "" || password != ""){
+      this.auth.login(this.populateLoginDto(identifier!, password!)).subscribe(
         {
           next: () => this.router.navigate(["/home"]),
           error: () => alert("algo deu errado")
         }
       )
     }
+  }
+  populateLoginDto(identifier: string | undefined, userPassword: string | undefined):LoginRequest{
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    let dto: LoginRequest = {
+      username: "",
+      email: "",
+      password: userPassword
+    }
+    if(identifier == undefined) {
+      return dto; // returns empty
+    };
+    if(emailRegex.test(identifier)) { // if its true means that a email was sent
+      dto.email = identifier
+      return dto;
+    }
+    dto.username = identifier;
+    return dto;
   }
 }

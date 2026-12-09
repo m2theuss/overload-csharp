@@ -4,8 +4,9 @@ import { Router } from '@angular/router';
 import { catchError, map, Observable, tap, throwError } from 'rxjs';
 
 export type LoginRequest = {
-    username:string,
-    password:string
+    username?:string,
+    email?:string,
+    password?:string,
 };
 export type tokenValue = {
     token:string
