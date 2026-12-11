@@ -11,14 +11,14 @@ export type LoginRequest = {
 export type tokenValue = {
     token:string
 }
-const PostLoginUrl = "http://localhost:5071/api/auth/login";
+const LoginUrl = "http://localhost:5071/api/auth/login";
 @Service()
 export class AuthService {
     readonly http = inject(HttpClient);
     private router = inject(Router);
     readonly KEY = "token";
     login(credentials: LoginRequest):Observable<string>{
-        return this.http.post<tokenValue>(PostLoginUrl, credentials).pipe(
+        return this.http.post<tokenValue>(LoginUrl, credentials).pipe(
             tap({
                 next: response => localStorage.setItem(this.KEY, response.token),
             }),

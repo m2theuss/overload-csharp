@@ -18,11 +18,11 @@ export class UserLoginForm {
     password: new FormControl('')
   });
   onSubmit(){
-    let identifier = this.loginForm.controls.identifier.value;
-    let password = this.loginForm.controls.password.value;
+    let identifier = this.loginForm.controls.identifier.value || "  ";
+    let password = this.loginForm.controls.password.value || "";
 
     if(identifier != "" || password != ""){
-      this.auth.login(this.populateLoginDto(identifier!, password!)).subscribe(
+      this.auth.login(this.populateLoginDto(identifier, password)).subscribe(
         {
           next: () => this.router.navigate(["/home"]),
           error: () => alert("algo deu errado")

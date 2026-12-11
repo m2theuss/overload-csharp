@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { Home } from './home/home';
+import { Home } from './pages/home/home';
 import { authGuard } from './guard/auth-guard';
 
 export const routes: Routes = [
@@ -10,7 +10,7 @@ export const routes: Routes = [
         children:[
             { 
                 path: 'home', 
-                loadComponent: () => import('./home/home').then(h => h.Home)
+                loadComponent: () => import('./pages/home/home').then(h => h.Home)
             },
             {
                 path: "exercises",

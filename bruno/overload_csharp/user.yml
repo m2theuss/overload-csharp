@@ -12,8 +12,8 @@ http:
       {
         "FirstName": "John",
         "LastName": "Doe",
-        "Username": "jowhndoe12332",
-        "Email": "jowhn.doe@example.co1m.br.com",
+        "Username": "testee",
+        "Email": "jowhn.doe@examplre.co1m.br.com",
         "Password": "12345672",
         "BirthDate": "1995-08-25"
       }

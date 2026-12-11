@@ -1,1 +1,21 @@
 <p>exercises works!</p>
+<p>You have the total of {{exercises().length}} exercises</p>
+<p></p>
+@for(item of exercises(); track item.id){
+    <p class="itens">{{item.name}} | {{item.muscle}} | {{item.type}}</p>
+}
+<p>click bellow to add more exercises</p>
+<form [formGroup]="addExerciseForm" (ngSubmit)="onAdd()">
+    <label for="name">Name </label>
+    <input required type="text" formControlName="name" id="name">
+    <br>
+    <br>
+    <label for="muscle">Muscle </label>
+    <input required type="text" formControlName="muscle" id="muscle">
+    <br>
+    <br>
+    <label for="typeOfExer">Type </label>
+    <input required  type="text" formControlName="type" id="typeOfExer">
+    <br>
+    <button type="submit">Add exercise</button>
+</form>

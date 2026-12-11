@@ -8,12 +8,12 @@ http:
   url: localhost:5071/api/exercises
   headers:
     - name: Authorization
-      value: bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjE5IiwidXNlcm5hbWUiOiJqb3dobmRvZTEyMzMyIiwibmJmIjoxNzk0NjU4NzQyLCJleHAiOjE3OTQ2NjIzNDIsImlhdCI6MTc5NDY1ODc0Mn0.bFHhjFbHe8qd46Tpe5V1FYR1s55EjIIjBErGy5WDmMk
+      value: bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjI0MjkiLCJ1c2VybmFtZSI6InRlc3RlZSIsIm5iZiI6MTc5Njg0NTU1NiwiZXhwIjoxNzk2ODQ5MTU2LCJpYXQiOjE3OTY4NDU1NTZ9.ICfxVv2jVCSUKSEslTy_P8EAoo59O_Hkd7V7Vm2INK0
   body:
     type: json
     data: |-
       {
-        "name": "hack machine",
+        "name": "hafck machine",
         "muscle": "Quads",
         "type": "Machine",
         "isPublic": true

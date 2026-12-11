@@ -1,9 +1,12 @@
 <p>home works!</p>
 @if(mensagem.isLoading()){
-    <p>loading</p>
+    <p>Loading...</p>
 }@else if (mensagem.hasValue()){
     <p>{{mensagem.value().message}}</p>
 }@else if (mensagem.error()){
     <p>errr</p>
 }
-<p>fas</p>
+<a routerLink="/exercises">Show my exercises</a>
+<nav>
+    <a href="http://">fdsa</a>
+</nav>
