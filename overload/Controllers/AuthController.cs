@@ -4,14 +4,15 @@ using overload.DTOs;
 using overload.Services;
 using overload.Services.Shared;
 using overload.Utils;
+using StackExchange.Redis;
 
 [Route("api/[controller]")]
 [ApiController]
-public class AuthController(IAuthService _authService) : ControllerBase{
-
+public class AuthController(IAuthService _authService) : ControllerBase
+{
     [HttpPost("login")]
     public async Task<IActionResult> UserLogin(UserDto userDto){
-        Result<string> result = await _authService.LoginAsync(userDto);
+        var result = await _authService.LoginAsync(userDto);
         if (!result.IsOk)
         {
             var errorCode = result.Code switch
@@ -26,7 +27,21 @@ public class AuthController(IAuthService _authService) : ControllerBase{
                 statusCode: errorCode
             );
         }
-        var structResult = new TokenResponse(result.Data!, "Bearer");
+        Dictionary<string, object> dictResult =  result.Data!;
+
+        var now = DateTimeOffset.Now;
+        var cookieOpt = new CookieOptions{
+            HttpOnly = true,
+            Secure = true,
+            Expires = now.AddDays(15)
+        };
+
+        string refreshToken = (string)dictResult.GetValueOrDefault("refreshToken")!;
+        Response.Cookies.Append("jwtrefresh",  refreshToken, cookieOpt);
+
+        string acessToken = (string)dictResult.GetValueOrDefault("acessToken")!;
+        var structResult = new TokenResponse(acessToken, "Bearer");
+
         return Ok(structResult);
     }
 }

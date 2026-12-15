@@ -6,10 +6,14 @@ using System.Text.Json.Serialization;
 using overload.Extensions.Configurations;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using overload.HealthChecks;
+using StackExchange.Redis;
 
 DotNetEnv.Env.Load();
 var builder = WebApplication.CreateBuilder(args);
 builder.AddJwtAuthentication();
+
+builder.Services.AddSingleton<IConnectionMultiplexer>(ConnectionMultiplexer.Connect("localhost"));
+builder.Services.AddHttpClient();
 
 builder.Services.AddHealthChecks()
     .AddCheck("self-api", ()=> HealthCheckResult.Healthy("API is ok"))
@@ -47,6 +51,7 @@ builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
 builder.Services.AddDependencies();
 var app = builder.Build();
+app.UseExceptionHandler();
 using (var scope = app.Services.CreateScope())
 {
     var dbContext = scope.ServiceProvider.GetRequiredService<MyContext>();
@@ -57,6 +62,5 @@ app.UseAuthentication();
 app.UseAuthorization();
 // app.UseHealthChecks("/health"); just for example, this way is a few unsafe since its the old version
 app.MapHealthChecks("/health"); // intentionally without ".RequiredAuth..."
-app.UseExceptionHandler();
 app.MapControllers();
 app.Run();

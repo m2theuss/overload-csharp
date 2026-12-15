@@ -7,8 +7,10 @@ using overload.Entities;
 
 public interface IJwtUtils
 {
-    string generateJwtToken(User user);
+    string generateJwtToken(User user, int ttlInMinutes);
     ClaimsPrincipal? validateJwtToken(string token);
+
+    string FindValue(string token, string value);
 }
 public class JwtUtils : IJwtUtils{
     private IConfiguration? _configuration{get;set;}
@@ -19,7 +21,7 @@ public class JwtUtils : IJwtUtils{
     public JwtUtils(IConfiguration config){
         _configuration = config;
     }
-    public string generateJwtToken(User user){
+    public string generateJwtToken(User user,int ttlInMinutes){
         var tokenHandler = new JwtSecurityTokenHandler();
         var key = Encoding.ASCII.GetBytes(_configuration!["AuthConfiguration:Key"]!);
         var descriptor = new SecurityTokenDescriptor{ 
@@ -31,7 +33,7 @@ public class JwtUtils : IJwtUtils{
                     "username",user.Username
                 )
             }),
-            Expires = DateTime.UtcNow.AddMinutes(60),
+            Expires = DateTime.UtcNow.AddMinutes(ttlInMinutes),
             SigningCredentials = new SigningCredentials(new SymmetricSecurityKey(key), SecurityAlgorithms.HmacSha256Signature)
         };
         var token = tokenHandler.CreateToken(descriptor);
@@ -73,6 +75,11 @@ public class JwtUtils : IJwtUtils{
         {
             return null;
         }
+    }
+    public string FindValue(string token, string value){
+        var handler = new JwtSecurityTokenHandler();
+        var readToken = handler.ReadJwtToken(token);
+        return readToken.Claims.First(claim => claim.Type == value).Value;
     }
 }
 public readonly struct TokenResponse
