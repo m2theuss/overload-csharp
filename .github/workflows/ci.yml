@@ -28,7 +28,10 @@ jobs:
 
       - name: setting up the docker constainers for api and database
         run: docker compose up -d
-      
+
+      - name: "seeing logs in the c# api"
+        run: docker logs overload-api  
+
       - name: testing health route from the container
         run: curl --fail --retry 15 --retry-delay 2 --retry-all-errors http://localhost:5000/health | grep "Healthy"
       

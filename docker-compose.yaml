@@ -12,8 +12,11 @@ services:
       ASPNETCORE_HTTP_PORTS: 8080
       ConnectionStrings__PostgresConnection: "Host=db;Port=5432;Database=${POSTGRES_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}"
       AuthConfiguration__Key: "${AuthConfiguration__Key}"
+      ConnectionStrings__RedisConnection : "${REDIS_CONN}"
     depends_on:
       db:
+        condition: service_healthy
+      redis:
         condition: service_healthy
     restart: unless-stopped
 
@@ -38,11 +41,16 @@ services:
     image: redis:latest
     container_name: my-redis
     ports:
-        - '6379:6379'
+        - "6379:6379"
     volumes:
         - redis-data:/data
-    environment:
-        - REDIS_ARGS=--requirepass your_password_here --appendonly yes
+    # environment:
+    #     - REDIS_ARGS=--requirepass your_password_here --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
     restart: unless-stopped
 volumes:
   postgres_data:

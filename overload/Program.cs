@@ -12,7 +12,6 @@ DotNetEnv.Env.Load();
 var builder = WebApplication.CreateBuilder(args);
 builder.AddJwtAuthentication();
 
-builder.Services.AddSingleton<IConnectionMultiplexer>(ConnectionMultiplexer.Connect("localhost"));
 builder.Services.AddHttpClient();
 
 builder.Services.AddHealthChecks()
@@ -46,6 +45,14 @@ var connectionString = builder.Configuration.GetConnectionString("PostgresConnec
 builder.Services.AddDbContext<MyContext>(options =>
     options.UseNpgsql(connectionString)
 );
+
+builder.Services.AddSingleton<IConnectionMultiplexer>(e =>
+{
+    var connectionRedisString = builder.Configuration.GetConnectionString("RedisConnection");
+    return ConnectionMultiplexer.Connect(connectionRedisString!);
+});
+
+
 
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
