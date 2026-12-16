@@ -11,6 +11,7 @@ using overload.Services.Shared;
 using overload.Tests.Common;
 using overload.Tests.Data;
 using overload.Utils;
+using StackExchange.Redis;
 using BC = BCrypt.Net.BCrypt;
 
 namespace overload.Tests.Services;
@@ -27,7 +28,8 @@ public class AuthServiceTest : IntegrationTestBase
     public async Task Should_FailLoginUser_When_BothUsernameAndEmailAreSubmited()
     {
         var jwtMock = new Mock<JwtUtils>();
-        AuthService service = new AuthService(Handler!.Context!, jwtMock.Object);
+        var multiplexerMock = new Mock<IConnectionMultiplexer>();
+        AuthService service = new AuthService(Handler!.Context!, jwtMock.Object,multiplexerMock.Object);
 
         var result = await service.LoginAsync(GenerateUserDto("name","email","password"));
 
@@ -40,9 +42,17 @@ public class AuthServiceTest : IntegrationTestBase
     [InlineData(emptyValue, validUsername)]
     public async Task Should_LoginUsingEmailOrUsername_When_CredentialsAreRight(string emailOrEmpty, string usernameOrEmpty)
     {
+        string unixExpMinutesRepresentation = Convert.ToString(DateTimeOffset.UtcNow.AddYears(50).ToUnixTimeSeconds());
+        string jwtValue = "jwtRepresentation";
         var jwtMock = new Mock<IJwtUtils>();
-        jwtMock.Setup(e => e.generateJwtToken(It.IsAny<User>())).Returns("jwtRepresentation");
-        AuthService service = new AuthService(Handler!.Context!, jwtMock.Object);
+        var multiplexerMock = new Mock<IConnectionMultiplexer>();
+        var redisIdatabaseMock = new Mock<IDatabase>();
+        
+        multiplexerMock.Setup(m => m.GetDatabase()).Returns(redisIdatabaseMock.Object);
+        redisIdatabaseMock.Setup(r => r.StringSetAsync(It.IsAny<RedisKey>(), It.IsAny<RedisValue>(), It.IsAny<Expiration>())).Returns(Task.FromResult(true));
+        jwtMock.Setup(e => e.generateJwtToken(It.IsAny<User>(),It.IsAny<int>())).Returns(jwtValue);
+        jwtMock.Setup(e => e.FindValue(It.IsAny<string>(), It.IsAny<string>())).Returns(unixExpMinutesRepresentation);
+        AuthService service = new AuthService(Handler!.Context!, jwtMock.Object, multiplexerMock.Object);
 
         UserDto dto = GenerateUserDto(usernameOrEmpty, emailOrEmpty, "password");
         User user = GenerateUser(validUsername, validEmail, dto.Password); //inside this method the password is encoded using bcript;
@@ -51,9 +61,11 @@ public class AuthServiceTest : IntegrationTestBase
         await Handler.Context.SaveChangesAsync();
         
         var result = await service.LoginAsync(dto);
-        //Assert.True(result.IsOk);
         Assert.Equal(ErrorCode.Ok,result.Code);
-        Assert.Equal("jwtRepresentation",result.Data);
+
+        object expectedResult = "The result is empty";
+        Assert.True(result.Data?.TryGetValue("accessToken", out expectedResult!));
+        Assert.Equal(jwtValue, expectedResult);
     }
     private static UserDto GenerateUserDto(string username, string email, string password)
     {

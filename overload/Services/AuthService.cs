@@ -37,13 +37,13 @@ public class AuthService(MyContext _myContext, IJwtUtils _jwtUtils, IConnectionM
 
         if(userResult != null){
             if(BC.Verify(userDto.Password, userResult.Password)){
-                var acessToken = _jwtUtils.generateJwtToken(userResult, AccessTokenTtlInMinutes); // this is five minutes
+                var accessToken = _jwtUtils.generateJwtToken(userResult, AccessTokenTtlInMinutes); // this is five minutes
                 var refreshToken =  _jwtUtils.generateJwtToken(userResult, 21600); //this is nearly to 15 days in minutes
-                if(acessToken != null && refreshToken != null)
+                if(accessToken != null && refreshToken != null)
                 {
                     var tokens = new Dictionary<string, object>
                     {
-                        { "acessToken", acessToken },
+                        { "accessToken", accessToken },
                         { "refreshToken", refreshToken }
                     };
                     SaveRefreshToken(_jwtUtils.FindValue(refreshToken, UsernameClaimType), refreshToken);
