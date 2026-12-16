@@ -58,4 +58,5 @@ public class AuthController(IAuthService _authService) : ControllerBase
         }
         return Unauthorized();
     }
+
 }
