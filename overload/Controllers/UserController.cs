@@ -56,11 +56,11 @@ public class UserController(IUserService _userService) : ControllerBase
 }
 public struct UserInfoResult
 {
-    public string Name{get;set;}
+    public string Username{get;set;}
     public string Id{get;set;}
     public UserInfoResult(string name, string id)
     {
-        Name = name;
+        Username = name;
         Id = id;
     }
 }

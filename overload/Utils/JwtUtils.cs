@@ -79,7 +79,7 @@ public class JwtUtils : IJwtUtils{
     public string FindValue(string token, string value){
         var handler = new JwtSecurityTokenHandler();
         var readToken = handler.ReadJwtToken(token);
-        return readToken.Claims.First(claim => claim.Type == value).Value;
+        return readToken.Claims.FirstOrDefault(claim => claim.Type == value)!.Value;
     }
 }
 public readonly struct TokenResponse

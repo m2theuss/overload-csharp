@@ -20,7 +20,8 @@ public static class AuthenticationExtension
                 ValidIssuer = builder.Configuration["AuthConfiguration:Issuer"],
                 ValidAudience = builder.Configuration["AuthConfiguration:Audience"],
                 IssuerSigningKey = new SymmetricSecurityKey(
-                    Encoding.UTF8.GetBytes(builder.Configuration["AuthConfiguration:Key"]!))
+                    Encoding.UTF8.GetBytes(builder.Configuration["AuthConfiguration:Key"]!)),
+                ClockSkew = TimeSpan.Zero
             };
         });
         return builder.Services;
